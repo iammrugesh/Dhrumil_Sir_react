@@ -1,5 +1,6 @@
 // API configuration for backend integration
-export const API_URL = 'http://localhost:3001';
+export const API_URL = 'https://node-nhi7.onrender.com';
+// export const API_URL = 'http://localhost:3001';
 
 // Mock data storage keys
 export const STORAGE_KEYS = {
@@ -37,7 +38,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   savePhotos: (photos) => {
     localStorage.setItem(STORAGE_KEYS.photos, JSON.stringify(photos));
     return photos;
@@ -53,7 +54,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   saveBlogs: (blogs) => {
     localStorage.setItem(STORAGE_KEYS.blogs, JSON.stringify(blogs));
     return blogs;
@@ -69,7 +70,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   saveWallpapers: (wallpapers) => {
     localStorage.setItem(STORAGE_KEYS.wallpapers, JSON.stringify(wallpapers));
     return wallpapers;
@@ -85,7 +86,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   saveExpeditions: (expeditions) => {
     localStorage.setItem(STORAGE_KEYS.expeditions, JSON.stringify(expeditions));
     return expeditions;
@@ -101,7 +102,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   saveHeroSliders: (sliders) => {
     localStorage.setItem(STORAGE_KEYS.heroSliders, JSON.stringify(sliders));
     return sliders;
@@ -117,7 +118,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   saveAboutContent: (content) => {
     localStorage.setItem(STORAGE_KEYS.aboutContent, JSON.stringify(content));
     return content;
@@ -133,7 +134,7 @@ export const mockAPI = {
       return [];
     }
   },
-  
+
   saveSocialMedia: (social) => {
     localStorage.setItem(STORAGE_KEYS.socialMedia, JSON.stringify(social));
     return social;
@@ -150,7 +151,7 @@ export const mockAPI = {
       return {};
     }
   },
-  
+
   saveContent: (key, data) => {
     try {
       const content = localStorage.getItem(STORAGE_KEYS.content);
@@ -175,7 +176,7 @@ export const mockAPI = {
       });
 
       const data = await response.json();
-      
+
       if (data.success) {
         localStorage.setItem('adminToken', data.token);
         localStorage.setItem('isAdminAuthenticated', 'true');
@@ -246,14 +247,14 @@ export const heroSliderAPI = {
   create: async (sliderData, imageFile = null) => {
     try {
       const formData = new FormData();
-      
+
       // Add text fields
       Object.keys(sliderData).forEach(key => {
         if (sliderData[key] !== null && sliderData[key] !== undefined) {
           formData.append(key, sliderData[key]);
         }
       });
-      
+
       // Add image file if provided
       if (imageFile) {
         formData.append('image', imageFile);
@@ -283,14 +284,14 @@ export const heroSliderAPI = {
   update: async (id, sliderData, imageFile = null) => {
     try {
       const formData = new FormData();
-      
+
       // Add text fields
       Object.keys(sliderData).forEach(key => {
         if (sliderData[key] !== null && sliderData[key] !== undefined) {
           formData.append(key, sliderData[key]);
         }
       });
-      
+
       // Add image file if provided
       if (imageFile) {
         formData.append('image', imageFile);
