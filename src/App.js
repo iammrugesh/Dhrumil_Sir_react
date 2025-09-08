@@ -33,11 +33,11 @@ function App() {
           <meta name="keywords" content="Gujarat bird photographer, wildlife photography, birding workshops, bird photography, Gujarat photographer, avian photography, nature photography" />
           <link rel="canonical" href="https://your-domain.com" />
         </Helmet>
-        
+
         <Routes>
           {/* Admin Routes - No Navbar/Footer */}
           <Route path="/admin/*" element={<AdminLayout />} />
-          
+
           {/* User Routes - With Navbar/Footer */}
           <Route path="/*" element={<UserLayout />}>
             <Route index element={<Home />} />

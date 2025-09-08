@@ -40,7 +40,7 @@ const Navbar = () => {
             brandName: data.brandName || ''
           });
         }
-      } catch (e) {}
+      } catch (e) { }
     };
     fetchSiteMeta();
   }, []);
@@ -53,16 +53,16 @@ const Navbar = () => {
     { name: 'Wallpaper', path: '/wallpaper' },
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Login', path: '/admin' },
   ];
 
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-custom shadow-lg' 
-        : 'bg-transparent'
-    }`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+      ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-custom shadow-lg'
+      : 'bg-transparent'
+      }`}>
       <div className="container-custom">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
@@ -92,11 +92,10 @@ const Navbar = () => {
               <Link
                 key={item.name}
                 to={item.path}
-                className={`relative font-medium transition-colors duration-300 ${
-                  isActive(item.path)
-                    ? 'text-primary-600'
-                    : 'text-gray-700 dark:text-gray-300 hover:text-primary-600'
-                }`}
+                className={`relative font-medium transition-colors duration-300 ${isActive(item.path)
+                  ? 'text-primary-600'
+                  : 'text-gray-700 dark:text-gray-300 hover:text-primary-600'
+                  }`}
               >
                 {item.name}
                 {isActive(item.path) && (
@@ -164,11 +163,10 @@ const Navbar = () => {
                     key={item.name}
                     to={item.path}
                     onClick={() => setIsOpen(false)}
-                    className={`block px-4 py-3 rounded-lg transition-colors duration-300 ${
-                      isActive(item.path)
-                        ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 font-medium'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary-600'
-                    }`}
+                    className={`block px-4 py-3 rounded-lg transition-colors duration-300 ${isActive(item.path)
+                      ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 font-medium'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary-600'
+                      }`}
                   >
                     {item.name}
                   </Link>
